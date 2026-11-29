@@ -22,12 +22,12 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | Part | Status |
 | --- | --- |
 | Framework doc, principles, gates, triage model | Stable enough to pilot |
-| Agent and skill definitions | Draft: tested on the refund example only |
+| Agent and skill definitions | Draft: tested on the two worked examples. `failure-triage` has an eval set ([AQEF-007](docs/decisions/AQEF-007-agent-evals.md)) |
 | Quality Gatekeeper (`bots/gatekeeper.py`) | Working sample, tested |
 | Test Guard (`bots/testguard.py`) | Working sample, tested |
 | Results Normalizer, Traceability Bot, Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
 | Thresholds (mutation, seeded faults, confidence bars) | **Provisional.** Not calibrated on pilot data yet |
-| AI-product testing (evals, model and prompt regression, AI safety) | Planned for milestone v0.5, narrow first version ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
+| AI-product testing (evals, model and prompt regression, AI safety) | First version (v0.5): eval pass rule in the gatekeeper, eval designer, `aqef-eval` skill. Shown on replayed outputs only; not yet used with a real model ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
 | Coding agents | `AGENTS.md` entry point for any agent; agents and skills in Claude Code format |
 
 ## Repository layout

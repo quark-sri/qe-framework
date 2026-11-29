@@ -1,0 +1,17 @@
+agent: failure-triage
+agent_sha256: 246e8e11093d16dd36a365b83b81a5e626c342f8da3b38b370a61a78b4767eb2
+run_on: 2026-11-29
+run_by: fresh Claude Code subagent, started by the maintainer's session (no access to cases.yaml)
+model: not recorded
+outputs:
+  FT-E1: product_defect_new
+  FT-E2: known_defect
+  FT-E3: regression_of_fixed_defect
+  FT-E4: test_defect
+  FT-E5: expected_change
+  FT-E6: test_data_issue
+  FT-E7: environment
+  FT-E8: flaky
+  FT-E9: model_variance
+  FT-E10: product_defect_new
+  FT-E11: product_defect_new
