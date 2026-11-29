@@ -202,6 +202,74 @@ def test_not_applicable_does_not_cover_other_nfr_types():
     assert "NFR accessibility: no result, tier t1 requires it" in res["reasons"]
 
 
+# --- AI features: eval pass rule (AQEF-003) -----------------------------------
+
+EVAL_OK = {"cases": 20, "runs": 3, "pass_rate": 0.95, "variance_cases": 0}
+AI_OK = {"ai_feature": True, "eval": EVAL_OK, "nfr_results": {"security": "pass", "ai-safety": "pass"}}
+
+
+def test_ai_feature_with_good_evals_passes():
+    res = decide(CONFIG, metrics(**AI_OK))
+    assert (res["decision"], res["reasons"], res["advisories"]) == ("PASS", [], [])
+
+
+def test_ai_feature_without_eval_results_fails_closed():
+    res = decide(CONFIG, without("eval", **AI_OK))
+    assert res["decision"] == "FAIL"
+    assert "eval results missing: the change touches an AI feature" in res["reasons"]
+
+
+def test_too_few_eval_runs_is_a_missing_measurement():
+    res = decide(CONFIG, metrics(**{**AI_OK, "eval": {**EVAL_OK, "runs": 2}}))
+    assert res["decision"] == "FAIL"
+    assert "eval runs: 2 is below the tier t2 minimum of 3; the pass rate is not measured" in res["reasons"]
+
+
+def test_low_eval_pass_rate_escalates_and_does_not_block_alone():
+    res = decide(CONFIG, metrics(**{**AI_OK, "eval": {**EVAL_OK, "pass_rate": 0.85}}))
+    assert (res["decision"], res["exit_code"]) == ("FOLLOW_UP", 0)
+    assert "eval pass rate: 0.85 is below 0.90" in res["reasons"]
+
+
+def test_eval_pass_rate_at_the_minimum_passes():
+    res = decide(CONFIG, metrics(**{**AI_OK, "eval": {**EVAL_OK, "pass_rate": 0.90}}))
+    assert res["decision"] == "PASS"
+
+
+def test_model_variance_cases_are_an_advisory():
+    res = decide(CONFIG, metrics(**{**AI_OK, "eval": {**EVAL_OK, "variance_cases": 2}}))
+    assert res["decision"] == "PASS"
+    assert "eval: 2 cases passed on some runs and failed on others (model_variance)" in res["advisories"]
+
+
+def test_ai_feature_requires_an_ai_safety_result():
+    res = decide(CONFIG, metrics(**{**AI_OK, "nfr_results": {"security": "pass"}}))
+    assert "NFR ai-safety: no result, tier t2 requires it for an AI feature" in res["reasons"]
+
+
+def test_ai_safety_can_be_marked_not_applicable_at_h1():
+    res = decide(CONFIG, metrics(**{**AI_OK, "nfr_results": {"security": "pass"},
+                                    "nfr_not_applicable": {"ai-safety": "Takes no user input"}}))
+    assert res["decision"] == "PASS"
+    assert "NFR ai-safety: not applicable: Takes no user input" in res["advisories"]
+
+
+def test_non_ai_feature_needs_no_eval_or_ai_safety():
+    res = decide(CONFIG, metrics())
+    assert res["decision"] == "PASS"
+
+
+def test_eval_results_are_checked_even_without_the_ai_flag():
+    res = decide(CONFIG, metrics(eval={**EVAL_OK, "pass_rate": 0.5}))
+    assert "eval pass rate: 0.50 is below 0.90" in res["reasons"]
+
+
+def test_t1_ai_feature_needs_five_runs():
+    res = decide(CONFIG, metrics(**{**T1_GREEN, **AI_OK, "eval": {**EVAL_OK, "runs": 3},
+                                    "nfr_results": {**T1_GREEN["nfr_results"], "ai-safety": "pass"}}))
+    assert "eval runs: 3 is below the tier t1 minimum of 5; the pass rate is not measured" in res["reasons"]
+
+
 # --- T3 audit sample ------------------------------------------------------------
 
 def test_audit_sample_is_stable_and_respects_the_rate():

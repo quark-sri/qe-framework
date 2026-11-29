@@ -18,6 +18,7 @@ paths:
 # Blocking budget (AQEF framework decision AQEF-002): only facts block a merge.
 # FAIL (blocks, every tier): new product defect, Test Guard violation, data guard violation,
 #   missing red-before-green evidence, criteria coverage below the tier minimum, required metric missing.
+#   For an AI feature, eval results are a required metric, and too few eval runs count as missing.
 # Everything else is an escalation. Each tier's `on_escalate` decides what an escalation does:
 #   block     -> ESCALATE, exit 2: the merge waits for a human gate
 #   follow_up -> FOLLOW_UP, exit 0: the merge goes ahead, CI opens a follow-up task for the listed gates
@@ -35,6 +36,8 @@ tiers:
     criteria_coverage_min: 1.00
     flake_reruns: 10
     nfr_required: [security, performance, accessibility]
+    eval_runs: 5                     # AI features only: runs of each eval case
+    eval_pass_rate_min: 0.95         # pass rate over all case runs; below it escalates
     human_gates: [H1, H2, H3, H4]    # always; H3 makes every T1 change wait for a human
     on_escalate: block
   t2:
@@ -44,6 +47,8 @@ tiers:
     criteria_coverage_min: 1.00
     flake_reruns: 5
     nfr_required: [security]
+    eval_runs: 3
+    eval_pass_rate_min: 0.90
     human_gates: [H1, H4]
     escalate_gates: [H3]             # the human gate that an escalation asks for
     on_escalate: follow_up
@@ -54,6 +59,8 @@ tiers:
     criteria_coverage_min: 0.95
     flake_reruns: 3
     nfr_required: []
+    eval_runs: 1
+    eval_pass_rate_min: 0.80
     human_gates: [H1, H4]
     escalate_gates: [H3]
     on_escalate: comment

@@ -42,6 +42,12 @@ Rules (framework decision AQEF-002):
 - `nfr_results` maps each NFR type to `pass` or `fail`. A type that the tier requires but that has no result is an escalation.
 - `nfr_not_applicable` maps an NFR type to a reason, for example `{"accessibility": "No user interface in this change"}`. A human approves it at H1 in the spec; the bot copies it. The missing result then becomes an advisory. A blank reason does not count, and a real result always counts.
 - The T3 audit sample is picked from a hash of `feature`, so the same PR always gets the same answer.
+- `ai_feature: true` means the change touches a capability marked `ai_feature: true` in `domain/capabilities/` (AQEF-003). Then:
+  - `eval` (cases, runs, pass rate) is a required metric. A missing `eval` is a FAIL.
+  - Fewer runs than the tier's `eval_runs` is a FAIL: the pass rate is not measured.
+  - A pass rate below the tier's `eval_pass_rate_min` is an escalation. The threshold is not calibrated yet.
+  - `variance_cases` (cases that passed on some runs and failed on others) gives an advisory.
+  - `ai-safety` is a required NFR. It can be marked not applicable at H1, like any NFR.
 
 ## Test Guard (`testguard.py`)
 

@@ -30,6 +30,19 @@
       "type": "object",
       "additionalProperties": {"enum": ["pass", "fail"]}
     },
+    "ai_feature": {"type": "boolean", "description": "The change touches a capability marked ai_feature in domain/capabilities/. Then eval results and an ai-safety result are required"},
+    "eval": {
+      "type": "object",
+      "description": "Eval results of an AI feature. Each case runs several times; a case that passes on some runs and fails on others is a variance case",
+      "required": ["cases", "runs", "pass_rate"],
+      "additionalProperties": false,
+      "properties": {
+        "cases": {"type": "integer", "minimum": 1},
+        "runs": {"type": "integer", "minimum": 1, "description": "Runs of each case"},
+        "pass_rate": {"$ref": "#/$defs/fraction", "description": "Passed case runs divided by all case runs"},
+        "variance_cases": {"$ref": "#/$defs/count", "description": "Cases that passed on some runs and failed on others (triage state model_variance)"}
+      }
+    },
     "nfr_not_applicable": {
       "type": "object",
       "description": "NFR types that a human marked as not applicable at H1, with the reason from the spec. A missing result for such a type is an advisory, not an escalation. A real result always counts",

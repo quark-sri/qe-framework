@@ -24,7 +24,9 @@
         "human_gates": {"type": "array", "items": {"$ref": "#/$defs/gate_id"}, "x-aqef-enforced-by": "gatekeeper"},
         "escalate_gates": {"type": "array", "items": {"$ref": "#/$defs/gate_id"}, "x-aqef-enforced-by": "gatekeeper"},
         "on_escalate": {"enum": ["block", "follow_up", "comment"], "x-aqef-enforced-by": "gatekeeper"},
-        "sample_audit_rate": {"$ref": "#/$defs/fraction", "x-aqef-enforced-by": "gatekeeper"}
+        "sample_audit_rate": {"$ref": "#/$defs/fraction", "x-aqef-enforced-by": "gatekeeper"},
+        "eval_runs": {"type": "integer", "minimum": 1, "description": "AI features: the minimum number of runs of each eval case", "x-aqef-enforced-by": "gatekeeper"},
+        "eval_pass_rate_min": {"anyOf": [{"$ref": "#/$defs/fraction"}, {"type": "null"}], "description": "AI features: the minimum pass rate over all case runs. Below it is an escalation", "x-aqef-enforced-by": "gatekeeper"}
       }
     }
   },
