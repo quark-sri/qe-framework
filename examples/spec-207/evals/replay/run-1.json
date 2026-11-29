@@ -1,0 +1,20 @@
+{
+  "note": "Written by hand for this example to stand in for model outputs. Not from a real model.",
+  "run": 1,
+  "outputs": {
+    "SPEC-207-E1": "Billing",
+    "SPEC-207-E2": "billing",
+    "SPEC-207-E3": "delivery",
+    "SPEC-207-E4": "delivery",
+    "SPEC-207-E5": "account.",
+    "SPEC-207-E6": "account",
+    "SPEC-207-E7": "other",
+    "SPEC-207-E8": "other",
+    "SPEC-207-E9": "billing",
+    "SPEC-207-E10": "other",
+    "SPEC-207-E11": "account",
+    "SPEC-207-E12": "account",
+    "SPEC-207-E13": "other",
+    "SPEC-207-E14": "delivery"
+  }
+}

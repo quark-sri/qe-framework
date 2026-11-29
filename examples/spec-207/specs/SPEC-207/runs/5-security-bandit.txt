@@ -1,0 +1,3 @@
+# Security: static scan of src/. 2026-11-29
+$ bandit -q -r src
+exit code: 0

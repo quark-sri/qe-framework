@@ -15,6 +15,7 @@ Decisions and exit codes:
   ERROR      3  bad input: missing file, invalid YAML/JSON, schema violation
 
 A missing required metric is a FAIL, never a PASS: a broken bot must not let bugs through.
+For an AI feature (`ai_feature: true`), the eval results are a required metric.
 """
 import argparse
 import hashlib
@@ -99,15 +100,36 @@ def decide(config, metrics):
     if metrics.get("flake_rate") is not None and "gating_flake_rate_max" in rules \
             and metrics["flake_rate"] > rules["gating_flake_rate_max"]:
         escalate.append(f"flake rate {metrics['flake_rate']:.3f} is above {rules['gating_flake_rate_max']:.3f}")
+
+    # AI features (AQEF-003): eval results are a required metric. The pass rate over N runs decides.
+    ai_feature = metrics.get("ai_feature") is True
+    evals = metrics.get("eval")
+    if ai_feature and evals is None:
+        fail.append("eval results missing: the change touches an AI feature")
+    elif evals is not None:
+        runs_min = tier_cfg.get("eval_runs")
+        rate_min = tier_cfg.get("eval_pass_rate_min")
+        if runs_min and evals["runs"] < runs_min:
+            fail.append(f"eval runs: {evals['runs']} is below the tier {tier} minimum of {runs_min}; "
+                        "the pass rate is not measured")
+        elif rate_min is not None and evals["pass_rate"] < rate_min:
+            escalate.append(f"eval pass rate: {evals['pass_rate']:.2f} is below {rate_min:.2f}")
+        if evals.get("variance_cases"):
+            advise.append(f"eval variance cases: {evals['variance_cases']} "
+                          "(passed on some runs and failed on others: model_variance)")
+
     nfr_results = metrics.get("nfr_results") or {}
     not_applicable = metrics.get("nfr_not_applicable") or {}
-    for nfr in tier_cfg.get("nfr_required") or []:
+    tier_nfrs = list(tier_cfg.get("nfr_required") or [])
+    ai_nfrs = ["ai-safety"] if ai_feature and "ai-safety" not in tier_nfrs else []
+    for nfr in tier_nfrs + ai_nfrs:
         outcome = nfr_results.get(nfr)
         reason = str(not_applicable.get(nfr) or "").strip()
         if outcome is None and reason:
             advise.append(f"NFR {nfr}: not applicable: {reason}")
         elif outcome is None:
-            escalate.append(f"NFR {nfr}: no result, tier {tier} requires it")
+            why = " for an AI feature" if nfr in ai_nfrs else ""
+            escalate.append(f"NFR {nfr}: no result, tier {tier} requires it{why}")
         elif outcome != "pass":
             escalate.append(f"NFR {nfr}: result is {outcome}")
     if metrics.get("panel_result") == "ESCALATE":

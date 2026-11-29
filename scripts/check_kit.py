@@ -14,6 +14,8 @@ Checks:
    validate (`*.valid*.json`) or fail (`*.invalid*.json`) as named. The example metrics validate.
 8. Decisions (`docs/decisions/AQEF-nnn-*.md`): required keys, unique ids; each file in `applies_to`
    cites the id; every cited id exists and is live; no retired wording comes back.
+9. Evals of AQEF's own agents (AQEF-007, `scripts/score_agent_evals.py`): each eval set has results
+   made with the current agent file, an answer for every case, and a score at or above its minimum.
 
 Usage: check_kit.py [--root DIR]. Exit code 0 when clean, 1 when a check fails.
 """
@@ -25,6 +27,9 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from score_agent_evals import check_agent_evals  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -254,6 +259,7 @@ def check(root=ROOT):
     check_links(errors, root, kit)
     check_schemas(errors, root, kit)
     check_decisions(errors, root, kit)
+    errors.extend(check_agent_evals(root)[0])
     return errors
 
 

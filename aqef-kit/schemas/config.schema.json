@@ -24,7 +24,9 @@
         "human_gates": {"type": "array", "items": {"$ref": "#/$defs/gate_id"}, "x-aqef-enforced-by": "gatekeeper"},
         "escalate_gates": {"type": "array", "items": {"$ref": "#/$defs/gate_id"}, "x-aqef-enforced-by": "gatekeeper"},
         "on_escalate": {"enum": ["block", "follow_up", "comment"], "x-aqef-enforced-by": "gatekeeper"},
-        "sample_audit_rate": {"$ref": "#/$defs/fraction", "x-aqef-enforced-by": "gatekeeper"}
+        "sample_audit_rate": {"$ref": "#/$defs/fraction", "x-aqef-enforced-by": "gatekeeper"},
+        "eval_runs": {"type": "integer", "minimum": 1, "description": "AI features: the minimum number of runs of each eval case", "x-aqef-enforced-by": "gatekeeper"},
+        "eval_pass_rate_min": {"anyOf": [{"$ref": "#/$defs/fraction"}, {"type": "null"}], "description": "AI features: the minimum pass rate over all case runs. Below it is an escalation", "x-aqef-enforced-by": "gatekeeper"}
       }
     }
   },
@@ -161,6 +163,15 @@
           "gating": {"type": "boolean", "x-aqef-enforced-by": "bot-contract"},
           "runs": {"type": "array", "items": {"type": "string"}, "minItems": 1, "x-aqef-enforced-by": "bot-contract"}
         }
+      }
+    },
+    "eval": {
+      "type": "object",
+      "description": "AI features (AQEF-003). A change to a path in triggers runs commands.eval in the PR.",
+      "x-aqef-enforced-by": "mixed",
+      "additionalProperties": false,
+      "properties": {
+        "triggers": {"type": "array", "items": {"type": "string"}, "minItems": 1, "x-aqef-enforced-by": "bot-contract"}
       }
     },
     "commands": {

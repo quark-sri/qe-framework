@@ -6,7 +6,7 @@ build: <build>
 tests: [<test-id>, ...]
 capability: <cap>
 tier: <t1|t2|t3>
-state: <product_defect_new | known_defect | regression_of_fixed_defect | test_defect | expected_change | test_data_issue | environment | flaky | needs_investigation>
+state: <product_defect_new | known_defect | regression_of_fixed_defect | test_defect | expected_change | test_data_issue | environment | flaky | model_variance | needs_investigation>
 confidence: <0.0-1.0>
 action: <action taken or proposed>
 acted_autonomously: <true|false>

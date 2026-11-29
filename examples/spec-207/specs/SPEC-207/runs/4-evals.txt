@@ -1,0 +1,5 @@
+# Eval run: 14 cases x 5 replayed runs. The outputs in evals/replay/ were written by hand; they are not from a real model. 2026-11-29
+$ python -m pytest -q -m level_eval --eval-summary specs/SPEC-207/runs/eval-summary.json
+eval summary: {"cases": 14, "runs": 5, "pass_rate": 0.986, "variance_cases": 1}
+eval case SPEC-207-E9: passed 4 of 5 runs
+14 passed, 17 deselected in 0.02s

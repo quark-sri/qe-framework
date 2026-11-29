@@ -42,6 +42,12 @@ Rules (framework decision AQEF-002):
 - `nfr_results` maps each NFR type to `pass` or `fail`. A type that the tier requires but that has no result is an escalation.
 - `nfr_not_applicable` maps an NFR type to a reason, for example `{"accessibility": "No user interface in this change"}`. A human approves it at H1 in the spec; the bot copies it. The missing result then becomes an advisory. A blank reason does not count, and a real result always counts.
 - The T3 audit sample is picked from a hash of `feature`, so the same PR always gets the same answer.
+- `ai_feature: true` means the change touches a capability marked `ai_feature: true` in `domain/capabilities/` (AQEF-003). Then:
+  - `eval` (cases, runs, pass rate) is a required metric. A missing `eval` is a FAIL.
+  - Fewer runs than the tier's `eval_runs` is a FAIL: the pass rate is not measured.
+  - A pass rate below the tier's `eval_pass_rate_min` is an escalation. The threshold is not calibrated yet.
+  - `variance_cases` (cases that passed on some runs and failed on others) gives an advisory.
+  - `ai-safety` is a required NFR. It can be marked not applicable at H1, like any NFR.
 
 ## Test Guard (`testguard.py`)
 
@@ -75,6 +81,28 @@ Waived violations do not fail the build. They go to the gatekeeper as `test_guar
 The Test Guard checks only that `approved_by` is filled in. Who approved is checked by your code host: copy `templates/CODEOWNERS.example` and turn on "Require review from Code Owners". Then every change to the waivers file waits for an owner's review, so an agent can propose a waiver but cannot approve it.
 
 Exit codes: 0 clean or all waived, 1 violations, 3 bad input.
+
+## Eval trigger
+
+For AI features (AQEF-003), a PR that changes a prompt, the model version, the retrieval index or the eval cases runs the eval suite. Use the path filter of your CI system with the paths in `eval.triggers` in `.aqef/config.yaml`. No bot is needed.
+
+GitHub Actions:
+
+```yaml
+on:
+  pull_request:
+    paths: ["prompts/**", "evals/**", "config/model.yaml", "rag/index-version.txt"]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pytest -q -m level_eval   # commands.eval
+```
+
+GitLab CI: use `rules: - changes:` with the same paths.
+
+If the index is rebuilt outside the repo, run the eval job after each rebuild too.
 
 ## Flake rate
 

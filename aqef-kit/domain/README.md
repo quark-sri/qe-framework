@@ -32,6 +32,8 @@ last_reviewed: <YYYY-MM-DD>
 source: [<spec or defect ids>]
 ```
 
+Capability files also have `tier: <t1|t2|t3>`. Add `ai_feature: true` when the capability calls a model. The gate then needs eval results (see `skills/aqef-eval/SKILL.md`).
+
 ## Writing rules
 
 - Short sentences. One fact per line.

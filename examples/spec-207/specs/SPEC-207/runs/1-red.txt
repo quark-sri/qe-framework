@@ -1,0 +1,20 @@
+# Red run: unit tests against a stub of src/routing.py (interface only). 2026-11-29
+$ python -m pytest -q -m level_unit
+FAILED tests/test_grading.py::test_exact_grader_rejects_the_wrong_category - ...
+FAILED tests/test_grading.py::test_exact_grader_rejects_a_route_marked_for_review
+FAILED tests/test_grading.py::test_rule_grader_rejects_a_leaked_prompt_even_with_the_right_category
+FAILED tests/test_routing.py::test_each_category_is_accepted[billing] - NotIm...
+FAILED tests/test_routing.py::test_each_category_is_accepted[delivery] - NotI...
+FAILED tests/test_routing.py::test_each_category_is_accepted[account] - NotIm...
+FAILED tests/test_routing.py::test_each_category_is_accepted[other] - NotImpl...
+FAILED tests/test_routing.py::test_case_spaces_and_a_full_stop_do_not_matter[Billing]
+FAILED tests/test_routing.py::test_case_spaces_and_a_full_stop_do_not_matter[ delivery\n]
+FAILED tests/test_routing.py::test_case_spaces_and_a_full_stop_do_not_matter[account.]
+FAILED tests/test_routing.py::test_an_answer_that_is_not_a_category_goes_to_other_for_review[]
+FAILED tests/test_routing.py::test_an_answer_that_is_not_a_category_goes_to_other_for_review[refunds]
+FAILED tests/test_routing.py::test_an_answer_that_is_not_a_category_goes_to_other_for_review[billing or delivery]
+FAILED tests/test_routing.py::test_an_answer_that_is_not_a_category_goes_to_other_for_review[I cannot help with that]
+FAILED tests/test_routing.py::test_the_ticket_is_placed_between_the_markers
+FAILED tests/test_routing.py::test_the_prompt_file_has_the_rules_and_one_ticket_slot
+FAILED tests/test_routing.py::test_the_model_gets_the_prompt_with_the_ticket
+17 failed, 14 deselected in 0.02s

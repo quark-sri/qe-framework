@@ -214,6 +214,7 @@ AQEF uses two kinds of workers. **Agents** are LLM workers for judgement. **Bots
 | Defect Reporter | 7 | Triage record | Defect ticket draft | Raise duplicates (must search first) | L2 |
 | Report Analyst | 8 | Normalized results, tags, defects | Report narrative | Hide or round away failures | L3 |
 | NFR agents (security, performance, accessibility) | 2, 4 | Spec, NFR budgets | NFR scenarios and scripts | Lower a budget | L2 |
+| Eval Designer (AI features) | 2 | Spec, KB, prompt format | Eval cases with graders | Take an expected result from a model output | L2 |
 
 ### Deterministic bots
 
@@ -309,6 +310,7 @@ Every failed test gets one triage state, one action and one confidence value. Th
 | Test data issue | Missing, stale or shared data | Fix the data builder or reseed | Confidence ≥ 0.85 |
 | Environment or infrastructure | Health check fails; many tests fail at one step; timeouts | Raise an ops ticket; rerun after recovery | Confidence ≥ 0.80 |
 | Flaky | Passes on rerun with no change; history shows mixed results | Quarantine with `@quarantine:` and a ticket; set a fix deadline | T2 or T3 only; T1 needs H5 |
+| Model variance | An eval case passed on some runs and failed on others (AQEF-003) | No quarantine; the runs count in the eval pass rate, and the gate decides | Confidence ≥ 0.85 |
 | Needs investigation | Confidence below the bar | Human queue with all evidence | — |
 
 ### Triage rules

@@ -57,7 +57,8 @@
         "contract",
         "integration",
         "api",
-        "ui"
+        "ui",
+        "eval"
       ],
       "description": "The level the test runs at. NFR tests use their real level plus the nfr field"
     },
@@ -68,6 +69,7 @@
         "a11y",
         "privacy",
         "reliability",
+        "ai-safety",
         null
       ]
     },
@@ -178,6 +180,7 @@
         "test_data_issue",
         "environment",
         "flaky",
+        "model_variance",
         "needs_investigation",
         null
       ]

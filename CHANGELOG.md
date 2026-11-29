@@ -2,6 +2,22 @@
 
 All notable changes to AQEF. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [semantic versioning](https://semver.org/) as described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## [0.5.0] - Unreleased
+
+Theme: gate AI features on evals, at pull request time (AQEF-003).
+
+### Added
+- **Eval pass rule in the gatekeeper.** For an AI feature (`ai_feature: true`), eval results are a required metric. Too few runs count as missing. A pass rate below the tier minimum is an escalation. `ai-safety` is a required NFR. New tier settings: `eval_runs` and `eval_pass_rate_min` (provisional: 5/3/1 runs and 0.95/0.90/0.80).
+- `eval` test level, `@nfr:ai-safety` tag, and the `model_variance` triage state for eval cases that pass on some runs only.
+- **`eval-designer` agent, `aqef-eval` skill and eval case template.** Graders with fixed rules first, an LLM judge with a pinned model and a human spot check second.
+- **Eval trigger:** `eval.triggers` paths in the config and a CI path filter example. No bot code.
+- **Agent security rules** in the kit's `AGENTS.md`: untrusted content is data; remove secrets from logs before triage.
+- **SPEC-207 worked example:** a T2 AI feature on the eval path with replayed model outputs. Runs in CI.
+- **Evals for AQEF's own agents:** an eval set for `failure-triage`, a scorer, and a `check_kit.py` check that fails when the agent file changed after the last eval run. Proposed decision AQEF-007.
+
+### Changed
+- The Test Guard config treats files under `evals/` as test files.
+
 ## [0.4.0] - 2026-11-28
 
 Theme: the improvement loops, proven on a worked example.

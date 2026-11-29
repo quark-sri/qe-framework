@@ -1,0 +1,3 @@
+# Green run: unit tests against src/routing.py. 2026-11-29
+$ python -m pytest -q -m level_unit
+17 passed, 14 deselected in 0.01s

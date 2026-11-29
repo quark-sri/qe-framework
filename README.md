@@ -22,12 +22,12 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | Part | Status |
 | --- | --- |
 | Framework doc, principles, gates, triage model | Stable enough to pilot |
-| Agent and skill definitions | Draft: tested on the refund example only |
+| Agent and skill definitions | Draft: tested on the two worked examples. `failure-triage` has an eval set ([AQEF-007](docs/decisions/AQEF-007-agent-evals.md)) |
 | Quality Gatekeeper (`bots/gatekeeper.py`) | Working sample, tested |
 | Test Guard (`bots/testguard.py`) | Working sample, tested |
 | Results Normalizer, Traceability Bot, Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
 | Thresholds (mutation, seeded faults, confidence bars) | **Provisional.** Not calibrated on pilot data yet |
-| AI-product testing (evals, model and prompt regression, AI safety) | Planned for milestone v0.5, narrow first version ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
+| AI-product testing (evals, model and prompt regression, AI safety) | First version (v0.5): eval pass rule in the gatekeeper, eval designer, `aqef-eval` skill. Shown on replayed outputs only; not yet used with a real model ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
 | Coding agents | `AGENTS.md` entry point for any agent; agents and skills in Claude Code format |
 
 ## Repository layout
@@ -40,6 +40,7 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | [`docs/decisions/`](docs/decisions/) | Framework decisions (`AQEF-nnn`): one home per rule; other files cite the ID |
 | [`docs/diagrams/`](docs/diagrams/) | 15 diagrams (SVG and PNG): overview, each phase, roles, pyramid, KB, traceability, trust |
 | [`examples/spec-142/`](examples/spec-142/) | Worked example: one T1 feature through every phase, with real evidence. Runs in CI |
+| [`examples/spec-207/`](examples/spec-207/) | Worked example: one T2 AI feature on the eval path, with replayed model outputs. Runs in CI |
 | [`aqef-kit/`](aqef-kit/) | Starter kit: agents, skills, config, templates, gate checklists, tag taxonomy, KB example, schemas, gatekeeper and Test Guard bots |
 | [`scripts/check_kit.py`](scripts/check_kit.py) | Consistency check for the kit (agent permissions, config schema, KB links, schemas and examples) |
 | [`tests/`](tests/) | Tests for the gatekeeper, the Test Guard and the kit check |

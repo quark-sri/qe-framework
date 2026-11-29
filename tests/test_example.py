@@ -1,4 +1,4 @@
-"""The SPEC-142 worked example is a regression test for the framework."""
+"""The worked examples (SPEC-142, SPEC-207) are regression tests for the framework."""
 import json
 import subprocess
 import sys
@@ -35,3 +35,48 @@ def test_example_red_run_failed_every_test_the_green_run_passed():
     runs = EXAMPLE / "specs" / "SPEC-142" / "runs"
     assert "20 failed" in (runs / "1-red.txt").read_text(encoding="utf-8")
     assert "20 passed" in (runs / "2-green.txt").read_text(encoding="utf-8")
+
+
+# --- SPEC-207: an AI feature on the eval path ------------------------------------
+
+EXAMPLE_AI = ROOT / "examples" / "spec-207"
+RUNS_AI = EXAMPLE_AI / "specs" / "SPEC-207" / "runs"
+METRICS_AI = json.loads((EXAMPLE_AI / "specs" / "SPEC-207" / "metrics.json").read_text(encoding="utf-8"))
+
+
+def run_ai_example(*args):
+    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *args],
+                          cwd=EXAMPLE_AI, capture_output=True, text=True)
+
+
+def test_ai_example_unit_tests_and_evals_pass_with_the_replayed_runs(tmp_path):
+    summary = tmp_path / "eval-summary.json"
+    proc = run_ai_example("--eval-summary", str(summary))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "31 passed" in proc.stdout
+    assert json.loads(summary.read_text(encoding="utf-8")) == METRICS_AI["eval"]
+
+
+def test_ai_example_every_eval_case_fails_against_a_broken_model():
+    proc = run_ai_example("-m", "level_eval", "--eval-model", "broken")
+    assert proc.returncode == 1
+    assert "14 failed" in proc.stdout
+
+
+def test_ai_example_follows_up_on_the_missed_seeded_fault():
+    res = decide(CONFIG, METRICS_AI)
+    assert (res["decision"], res["exit_code"], res["gates"]) == ("FOLLOW_UP", 0, ["H3"])
+    assert res["reasons"] == ["seeded fault detection: 0.88 is below 0.90"]
+    assert res["advisories"] == ["eval variance cases: 1 (passed on some runs and failed on others: model_variance)"]
+
+
+def test_ai_example_without_eval_results_fails_closed():
+    res = decide(CONFIG, {k: v for k, v in METRICS_AI.items() if k != "eval"})
+    assert res["decision"] == "FAIL"
+
+
+def test_ai_example_evidence_files_match_the_metrics():
+    assert "17 failed" in (RUNS_AI / "1-red.txt").read_text(encoding="utf-8")
+    assert "17 passed" in (RUNS_AI / "2-green.txt").read_text(encoding="utf-8")
+    assert "14 failed" in (RUNS_AI / "3-evals-red.txt").read_text(encoding="utf-8")
+    assert "Detected 7/8" in (RUNS_AI / "7-seeded-faults.txt").read_text(encoding="utf-8")

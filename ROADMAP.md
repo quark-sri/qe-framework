@@ -28,12 +28,16 @@ The Quality Gatekeeper and the Test Guard have sample implementations. The other
 
 For teams whose product calls a model. The first version covers what catches bugs at PR time:
 
-- [ ] Eval sets as tests (golden and adversarial), versioned with the prompt.
-- [ ] Statistical pass rule over N runs, and a `model_variance` triage state.
-- [ ] Graders: deterministic first, then LLM-as-judge with a pinned judge model.
-- [ ] Regression trigger on prompt, model or retrieval-index changes.
-- [ ] Required prompt-injection and data-leak safety set.
-- [ ] Kit: `eval-designer` agent, `aqef-eval` skill, `eval` level and result fields, `@nfr:ai-safety`.
+- [x] Eval sets as tests (golden and adversarial), versioned with the prompt (v0.5).
+- [x] Statistical pass rule over N runs, and a `model_variance` triage state (v0.5).
+- [x] Graders: deterministic first, then LLM-as-judge with a pinned judge model (v0.5).
+- [x] Regression trigger on prompt, model or retrieval-index changes (v0.5).
+- [x] Required prompt-injection and data-leak safety set (v0.5).
+- [x] Kit: `eval-designer` agent, `aqef-eval` skill, `eval` level and result fields, `@nfr:ai-safety` (v0.5).
+- [x] Eval set for the `failure-triage` agent, gated on agent file changes (v0.5, AQEF-007).
+- [ ] Use the eval path on a real AI feature with a real model. The SPEC-207 example uses replayed outputs.
+- [ ] Test Guard: detect a removed eval case inside a data file. Today it detects only a deleted file.
+- [ ] Eval sets for the other agents, when the `failure-triage` set has proved useful.
 
 Later: production drift monitoring, red-team agent, bias and fairness suites, RAG split metrics.
 
