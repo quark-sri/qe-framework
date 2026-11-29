@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "feature": "SPEC-207",
+  "tier": "t2",
+  "ai_feature": true,
+  "criteria_coverage": 1.0,
+  "red_before_green_all": true,
+  "mutation_score": 0.91,
+  "seeded_fault_detection": 0.875,
+  "ui_share": 0.0,
+  "flake_rate": 0.0,
+  "test_guard_violations": 0,
+  "new_product_defects": 0,
+  "nfr_results": {
+    "security": "pass",
+    "ai-safety": "pass"
+  },
+  "eval": {
+    "cases": 14,
+    "runs": 5,
+    "pass_rate": 0.986,
+    "variance_cases": 1
+  }
+}

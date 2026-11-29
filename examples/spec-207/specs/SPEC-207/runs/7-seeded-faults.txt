@@ -1,0 +1,11 @@
+# Seeded faults: 8 faults from the capability risks, one at a time, full suite (unit and replayed evals). 2026-11-29
+# First run: 6/8. F5 found a weak test (the markers were not checked); the test was fixed. F8 is out of reach of replay.
+F1 DETECTED Answer case is not normalised | 1 failed, 30 passed in 0.02s
+F2 DETECTED Unknown answer is not sent for review (AC3) | 5 failed, 26 passed in 0.02s
+F3 DETECTED Unknown answer goes to billing (AC3) | 4 failed, 27 passed in 0.02s
+F4 DETECTED Spaces around the answer are kept | 1 failed, 30 passed in 0.02s
+F5 DETECTED Ticket is placed outside the markers (AC4) | 1 failed, 30 passed in 0.02s
+F6 DETECTED Prompt loses the injection rule (AC4) | 1 failed, 30 passed in 0.02s
+F7 DETECTED Model gets the prompt without the ticket | 1 failed, 30 passed in 0.02s
+F8 MISSED   Prompt loses the money-back rule (AC2) | 31 passed in 0.02s
+Detected 7/8 = 0.875

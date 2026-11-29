@@ -1,0 +1,15 @@
+# Mutation testing: mutmut 3.8.1 on src/routing.py, tests in tests/ and evals/. 2026-11-29
+# Run in a temporary copy (setup.cfg: source_paths = src/, also_copy = prompts/ and evals/).
+$ mutmut run
+33 mutants: 30 killed, 3 survived. Mutation score 30/33 = 0.91.
+
+First run: 29 killed, 4 survived. Survivor routing.x_route_ticket__mutmut_5:
+-    answer = model(build_prompt(ticket)).strip().lower().rstrip(".")
++    answer = model(None).strip().lower().rstrip(".")
+Every test passed with no prompt sent to the model. Replayed outputs ignore the prompt.
+Fix: test_the_model_gets_the_prompt_with_the_ticket. Red and green were run again.
+
+Survivors after the fix (all equivalent):
+routing.x_build_prompt__mutmut_4  read_text(encoding=None): the same on a UTF-8 system
+routing.x_build_prompt__mutmut_6  read_text(encoding="UTF-8"): the same codec name
+routing.x_route_ticket__mutmut_7  rstrip("XX.XX"): the answer is lower case, so "X" never matches

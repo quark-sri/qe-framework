@@ -115,8 +115,8 @@ def decide(config, metrics):
         elif rate_min is not None and evals["pass_rate"] < rate_min:
             escalate.append(f"eval pass rate: {evals['pass_rate']:.2f} is below {rate_min:.2f}")
         if evals.get("variance_cases"):
-            advise.append(f"eval: {evals['variance_cases']} cases passed on some runs and failed on others "
-                          "(model_variance)")
+            advise.append(f"eval variance cases: {evals['variance_cases']} "
+                          "(passed on some runs and failed on others: model_variance)")
 
     nfr_results = metrics.get("nfr_results") or {}
     not_applicable = metrics.get("nfr_not_applicable") or {}

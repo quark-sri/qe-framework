@@ -1,0 +1,6 @@
+# Flake reruns: tier t2 needs 5. Full suite 5 times on the same commit. 2026-11-29
+run 1: 31 passed in 0.02s
+run 2: 31 passed in 0.02s
+run 3: 31 passed in 0.02s
+run 4: 31 passed in 0.02s
+run 5: 31 passed in 0.02s

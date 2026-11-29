@@ -239,7 +239,7 @@ def test_eval_pass_rate_at_the_minimum_passes():
 def test_model_variance_cases_are_an_advisory():
     res = decide(CONFIG, metrics(**{**AI_OK, "eval": {**EVAL_OK, "variance_cases": 2}}))
     assert res["decision"] == "PASS"
-    assert "eval: 2 cases passed on some runs and failed on others (model_variance)" in res["advisories"]
+    assert "eval variance cases: 2 (passed on some runs and failed on others: model_variance)" in res["advisories"]
 
 
 def test_ai_feature_requires_an_ai_safety_result():
