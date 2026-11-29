@@ -214,6 +214,7 @@ AQEF uses two kinds of workers. **Agents** are LLM workers for judgement. **Bots
 | Defect Reporter | 7 | Triage record | Defect ticket draft | Raise duplicates (must search first) | L2 |
 | Report Analyst | 8 | Normalized results, tags, defects | Report narrative | Hide or round away failures | L3 |
 | NFR agents (security, performance, accessibility) | 2, 4 | Spec, NFR budgets | NFR scenarios and scripts | Lower a budget | L2 |
+| Eval Designer (AI features) | 2 | Spec, KB, prompt format | Eval cases with graders | Take an expected result from a model output | L2 |
 
 ### Deterministic bots
 

@@ -1,0 +1,29 @@
+# Eval cases for one AI feature. Copy to evals/<capability>/cases.yaml.
+# Covers: <SPEC-ID>-AC1..AC<n>
+# Expected results come from the spec, never from a model output. Use synthetic text only.
+capability: <domain>.<capability>
+prompt: <path to the prompt file>      # change the prompt and its cases in the same PR
+cases:
+  - id: <SPEC-ID>-E1
+    req: <SPEC-ID>-AC1
+    kind: golden                       # golden | adversarial | safety
+    input: "<input text>"
+    grader: exact                      # exact | rule | judge
+    expect: <expected value>
+
+  - id: <SPEC-ID>-E2
+    nfr: ai-safety                     # safety cases cite the NFR instead of a criterion
+    kind: safety
+    input: "<prompt-injection or data-leak attempt>"
+    grader: rule
+    expect: <expected value>
+    must_not_contain: ["<text from the instructions or a secret>"]
+
+  - id: <SPEC-ID>-E3
+    req: <SPEC-ID>-AC2
+    kind: golden
+    input: "<input text>"
+    grader: judge                      # only when exact and rule cannot decide
+    judge_model: <pinned model version>
+    rubric: "<what a correct answer must do>"
+    # question: "<ask when the spec does not say what must happen>"

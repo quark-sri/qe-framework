@@ -40,7 +40,7 @@ Use the lowest level that can prove the scenario.
 
 NFR is not a level. An NFR test keeps its real level and adds `@nfr:<type>`.
 
-An eval case does not pass or fail on one run. The gate checks its pass rate over the runs. Use `@nfr:ai-safety` for prompt-injection and data-leak cases.
+An eval case does not pass or fail on one run. The gate checks its pass rate over the runs. Use `@nfr:ai-safety` for prompt-injection and data-leak cases. See `skills/aqef-eval/SKILL.md`.
 
 ## Scenario contract
 

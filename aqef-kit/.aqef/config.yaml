@@ -133,6 +133,7 @@ autonomy:
     defect-reporter:         {t1: L1, t2: L2, t3: L2}
     failure-triage:          {t1: L1, t2: L1, t3: L1}   # promote per state with evidence
     nfr-test-designer:       {t1: L1, t2: L2, t3: L2}
+    eval-designer:           {t1: L1, t2: L2, t3: L2}   # AI features only
     # Read-only agents. They only report; a human gate or the gatekeeper reads their output.
     test-plan-reviewer:      {t1: L3, t2: L3, t3: L3}
     test-review-panel:       {t1: L3, t2: L3, t3: L3}

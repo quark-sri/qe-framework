@@ -27,6 +27,7 @@ Path limits (`writes`) are a contract, not a sandbox: most coding agents cannot 
 | test-data-designer | 2 | `test-data-plan.md` |
 | test-plan-reviewer | 2 | Plan review section |
 | nfr-test-designer | 2, 4 | NFR scenarios and scripts |
+| eval-designer | 2 | Eval cases for AI features |
 | automation-engineer | 4 | Test code and run log |
 | fault-seeder | 4 | Private fault patches, detection rate |
 | coverage-traceability-analyst | 4, 5 | `gaps.md` |
