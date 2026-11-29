@@ -150,6 +150,7 @@ triage:
     test_data_issue: 0.85
     environment: 0.80
     flaky: 0.85
+    model_variance: 0.85           # eval cases of AI features only
   # States that always need gate H5, in every tier.
   never_autonomous:
     - expected_change              # changes the oracle

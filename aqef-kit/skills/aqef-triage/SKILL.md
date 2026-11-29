@@ -18,6 +18,7 @@ CI publishes the normalized results and the failure list as build artifacts. The
    - `product_defect_new` → `defect-reporter`
    - `test_defect`, `test_data_issue` → `test-fixer`, then `test-review-panel` on the fix PR
    - `flaky` → Flake Bot quarantines with ticket and deadline
+   - `model_variance` → no action; the eval pass rate counts it and the gate decides
    - `environment` → ops ticket, rerun after recovery
    - `expected_change` → H5, then `scenario-designer` and `automation-engineer` update
 5. After H5 decisions, write the human state back into each record (`human_state`). This feeds agent accuracy metrics.

@@ -180,6 +180,7 @@
         "test_data_issue",
         "environment",
         "flaky",
+        "model_variance",
         "needs_investigation",
         null
       ]

@@ -309,6 +309,7 @@ Every failed test gets one triage state, one action and one confidence value. Th
 | Test data issue | Missing, stale or shared data | Fix the data builder or reseed | Confidence ≥ 0.85 |
 | Environment or infrastructure | Health check fails; many tests fail at one step; timeouts | Raise an ops ticket; rerun after recovery | Confidence ≥ 0.80 |
 | Flaky | Passes on rerun with no change; history shows mixed results | Quarantine with `@quarantine:` and a ticket; set a fix deadline | T2 or T3 only; T1 needs H5 |
+| Model variance | An eval case passed on some runs and failed on others (AQEF-003) | No quarantine; the runs count in the eval pass rate, and the gate decides | Confidence ≥ 0.85 |
 | Needs investigation | Confidence below the bar | Human queue with all evidence | — |
 
 ### Triage rules
