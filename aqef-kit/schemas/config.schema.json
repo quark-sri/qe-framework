@@ -165,6 +165,15 @@
         }
       }
     },
+    "eval": {
+      "type": "object",
+      "description": "AI features (AQEF-003). A change to a path in triggers runs commands.eval in the PR.",
+      "x-aqef-enforced-by": "mixed",
+      "additionalProperties": false,
+      "properties": {
+        "triggers": {"type": "array", "items": {"type": "string"}, "minItems": 1, "x-aqef-enforced-by": "bot-contract"}
+      }
+    },
     "commands": {
       "type": "object",
       "x-aqef-enforced-by": "kit",

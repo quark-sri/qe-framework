@@ -82,6 +82,28 @@ The Test Guard checks only that `approved_by` is filled in. Who approved is chec
 
 Exit codes: 0 clean or all waived, 1 violations, 3 bad input.
 
+## Eval trigger
+
+For AI features (AQEF-003), a PR that changes a prompt, the model version, the retrieval index or the eval cases runs the eval suite. Use the path filter of your CI system with the paths in `eval.triggers` in `.aqef/config.yaml`. No bot is needed.
+
+GitHub Actions:
+
+```yaml
+on:
+  pull_request:
+    paths: ["prompts/**", "evals/**", "config/model.yaml", "rag/index-version.txt"]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pytest -q -m level_eval   # commands.eval
+```
+
+GitLab CI: use `rules: - changes:` with the same paths.
+
+If the index is rebuilt outside the repo, run the eval job after each rebuild too.
+
 ## Flake rate
 
 The Flake Bot computes `flake_rate` for the gatekeeper:

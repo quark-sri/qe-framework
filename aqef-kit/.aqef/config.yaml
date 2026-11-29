@@ -97,6 +97,8 @@ test_guard:
     - "*/tests/*"
     - "*/test/*"
     - "*/__tests__/*"
+    - "evals/*"
+    - "*/evals/*"
   waivers: .aqef/test-guard-waivers.yaml   # protect this file with CODEOWNERS
 
 review_panel:
@@ -171,6 +173,15 @@ stages:
   nightly:    {gating: false, runs: [unit, integration, api, ui, mutation, a11y, perf]}
   release:    {gating: true,  runs: [ui, perf, security_dast]}
 
+# AI features only (AQEF-003). A PR that changes one of these paths runs commands.eval.
+# Use the same list in your CI path filter (bots/README.md). Delete this block if your product calls no model.
+eval:
+  triggers:
+    - "prompts/**"                   # prompt files
+    - "evals/**"                     # eval cases
+    - "config/model.yaml"            # model name and version
+    - "rag/index-version.txt"        # retrieval index version; also run the evals after each index rebuild
+
 # Tool commands. The Execution Bot and the agents call these. Replace them with your own.
 # by_tags runs the tests that carry the tags in {tags}. Examples for other stacks are below.
 commands:
@@ -184,6 +195,7 @@ commands:
   security_sast: "semgrep ci"
   security_dast: "zap-baseline.py -t $BASE_URL"
   by_tags: "npx playwright test --grep \"{tags}\""
+  eval: "pytest -q -m level_eval"   # AI features only; see skills/aqef-eval
 
 # Other stacks: replace the matching lines above.
 #
