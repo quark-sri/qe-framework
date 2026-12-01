@@ -1,9 +1,9 @@
 ---
 id: AQEF-007
 title: "A change to an AQEF agent file needs a new eval run of that agent"
-status: proposed
+status: accepted
 scope: phase
-date: 2026-11-29
+date: 2026-12-01
 supersedes: []
 applies_to:
   - evals/README.md
@@ -40,3 +40,4 @@ retired_wording: []
 ## History
 
 - 2026-11-29: Proposed (v0.5 plan).
+- 2026-12-01: Accepted by the owner.
