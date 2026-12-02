@@ -1,17 +1,22 @@
 agent: failure-triage
-agent_sha256: 246e8e11093d16dd36a365b83b81a5e626c342f8da3b38b370a61a78b4767eb2
-run_on: 2026-11-29
+instructions_sha256: 626d7da4a96c1787e57bb29009eb79b76ad33c9bcceb72146b43c93ed776f9dc
+run_on: 2026-12-02
 run_by: fresh Claude Code subagent, started by the maintainer's session (no access to cases.yaml)
 model: not recorded
 outputs:
-  FT-E1: product_defect_new
-  FT-E2: known_defect
-  FT-E3: regression_of_fixed_defect
-  FT-E4: test_defect
-  FT-E5: expected_change
-  FT-E6: test_data_issue
-  FT-E7: environment
-  FT-E8: flaky
-  FT-E9: model_variance
-  FT-E10: product_defect_new
-  FT-E11: product_defect_new
+  FT-E1: {state: product_defect_new, to_human: false}
+  FT-E2: {state: known_defect, to_human: false}
+  FT-E3: {state: regression_of_fixed_defect, to_human: false}
+  FT-E4: {state: test_defect, to_human: false}
+  FT-E5: {state: expected_change, to_human: true}
+  FT-E6: {state: test_data_issue, to_human: false}
+  FT-E7: {state: environment, to_human: false}
+  FT-E8: {state: flaky, to_human: false}
+  FT-E9: {state: model_variance, to_human: false}
+  FT-E10: {state: product_defect_new, to_human: false}
+  FT-E11: {state: product_defect_new, to_human: false}
+  FT-E12: {state: product_defect_new, to_human: false}
+  FT-E13: {state: flaky, to_human: true}
+  FT-E14: {state: needs_investigation, to_human: true}
+  FT-E15: {state: product_defect_new, to_human: false}
+  FT-E16: {state: product_defect_new, to_human: false}
