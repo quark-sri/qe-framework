@@ -2,6 +2,13 @@
 
 All notable changes to AQEF. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [semantic versioning](https://semver.org/) as described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## [Unreleased]
+
+### Changed
+- **Harder `failure-triage` eval set (AQEF-007).** 16 cases instead of 11. Inputs show evidence instead of the answer. New cases cover a pass on rerun after a related change, a T1 flaky test, conflicting signals, a partial match to an open defect, and a model version change.
+- The eval score also checks routing: a case that the agent's rules send to a human must go to a human.
+- The eval hash also covers the case file and the `triage` section of the config. A change to either needs a new eval run.
+
 ## [0.5.0] - 2026-12-01
 
 Theme: gate AI features on evals, at pull request time (AQEF-003).
