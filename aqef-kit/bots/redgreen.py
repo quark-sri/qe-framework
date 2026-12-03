@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET  # nosec B405 - the red-run files come from y
 from pathlib import Path
 
 from testguard import DEFAULT_INCLUDE, git, is_test_file, parse_diff
-from traceability import tests_in_file
+from traceability import find_tests
 
 
 def new_tests(diff_text, include=None):
@@ -30,8 +30,8 @@ def new_tests(diff_text, include=None):
     for path, (removed, added) in parse_diff(diff_text).items():
         if not path or not is_test_file(path, include):
             continue
-        gone = {t["name"] for t in tests_in_file("\n".join(removed))}
-        names = [t["name"] for t in tests_in_file("\n".join(added)) if t["name"] not in gone]
+        gone = {t["name"] for t in find_tests("\n".join(removed))}
+        names = [t["name"] for t in find_tests("\n".join(added)) if t["name"] not in gone]
         if names:
             found[path] = names
     return found

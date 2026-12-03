@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,3 +81,32 @@ def test_ai_example_evidence_files_match_the_metrics():
     assert "17 passed" in (RUNS_AI / "2-green.txt").read_text(encoding="utf-8")
     assert "14 failed" in (RUNS_AI / "3-evals-red.txt").read_text(encoding="utf-8")
     assert "Detected 7/8" in (RUNS_AI / "7-seeded-faults.txt").read_text(encoding="utf-8")
+
+
+# --- v0.6: the bots produce the required metrics of both examples ------------------
+
+from metrics import OWNED, assemble, capability_info  # noqa: E402
+from redgreen import check, read_junit  # noqa: E402
+from traceability import collect, find_tests, trace  # noqa: E402
+
+
+@pytest.mark.parametrize("example, spec, test_dirs, capabilities, red_runs, metrics", [
+    (EXAMPLE, "SPEC-142", ["tests"], KIT / "domain" / "capabilities", ["1-red.xml"], METRICS),
+    (EXAMPLE_AI, "SPEC-207", ["tests", "evals"], EXAMPLE_AI / "domain" / "capabilities",
+     ["1-red.xml", "3-evals-red.xml"], METRICS_AI),
+])
+def test_bots_produce_the_hand_written_required_metrics(example, spec, test_dirs, capabilities, red_runs, metrics,
+                                                        monkeypatch):
+    """In the examples every test is new, so each test needs red evidence. The CI run was green."""
+    monkeypatch.chdir(example)
+    folder = Path("specs") / spec
+    files = collect(test_dirs, CONFIG["test_guard"]["include"])
+    traced = trace((folder / "spec.md").read_text(encoding="utf-8"), files)
+    assert traced["untagged"] == [] and traced["unknown_criteria"] == []
+    new = {path: [t["name"] for t in find_tests(text)] for path, text in files.items()}
+    redgreen = check({p: n for p, n in new.items() if n}, read_junit([folder / "runs" / r for r in red_runs]))
+    assert redgreen["no_red_evidence"] == [] and redgreen["passed_on_red"] == []
+    built = assemble(traced, redgreen, {"test_guard_violations": 0}, capability_info(capabilities), failed=0)
+    hand_written = {k: v for k, v in metrics.items() if k in OWNED}
+    assert {k: v for k, v in built.items() if k in hand_written} == hand_written
+    assert set(built) - set(hand_written) == {"test_guard_waived"}

@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "aqef-kit" / "bots"))
 from traceability import main, trace
-from traceability import tests_in_file as scan  # noqa: E402
+from traceability import find_tests as scan  # noqa: E402
 
 SPEC = """---
 id: SPEC-9

@@ -105,7 +105,7 @@ def test_name(header):
     return next(g for g in (match.group(1), match.group(2), match.group(4), match.group(5), match.group(6)) if g)
 
 
-def tests_in_file(text):
+def find_tests(text):
     """List the tests in one file: [{"name", "line", "tags", "dynamic"}]."""
     lines = text.splitlines()
     file_tags, file_dynamic, tests, start = {}, set(), [], 0
@@ -149,7 +149,7 @@ def trace(spec_text, test_files):
     matrix = {c: [] for c in crits}
     untagged, unknown, dynamic, caps = [], [], [], set()
     for path in sorted(test_files):
-        for t in tests_in_file(test_files[path]):
+        for t in find_tests(test_files[path]):
             test_id = f"{path}::{t['name']}"
             missing = missing_tags(t)
             if missing:

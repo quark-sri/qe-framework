@@ -25,7 +25,8 @@ The gatekeeper returns ESCALATE (exit 2). That is correct: T1 work always waits 
 | 5 Converge | [metrics.json](specs/SPEC-142/metrics.json), [quality-report.md](specs/SPEC-142/quality-report.md) | Gatekeeper: ESCALATE to H3, only because T1 always needs it. Accessibility shows as an advisory. H3 accepted with one recorded gap |
 | 8 Report | [gates.md](specs/SPEC-142/gates.md) | Gate log with wait times and whether each gate found a real problem |
 
-In your project, bots in CI write `metrics.json`. In this example it was written by hand from the files in `runs/`.
+In your project, bots in CI write `metrics.json` (`bots/README.md`). In this example it was written by hand from the files in `runs/`.
+Since v0.6, a framework test runs the Traceability Bot, the red-before-green check and the metrics assembler on this example. They produce the same required metrics as the hand-written file. The red runs are also saved as JUnit XML (`1-red.xml`), recorded again in v0.6 on the same stubs.
 
 ## What the example taught the framework
 

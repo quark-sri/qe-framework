@@ -28,7 +28,8 @@ The gatekeeper returns FOLLOW_UP (exit 0). The merge goes ahead, and the H3 foll
 | 4 Harden | [runs/](specs/SPEC-207/runs/) | Mutation 0.91 (30/33, 3 equivalent survivors). Seeded faults 7/8. 5 reruns, no flakes. Security scan clean |
 | 5 Converge | [metrics.json](specs/SPEC-207/metrics.json), [gates.md](specs/SPEC-207/gates.md) | Eval pass rate 0.986 over 70 case runs. Case E9 passed on 4 of 5 runs, so it is a variance case. Gatekeeper: FOLLOW_UP for the seeded fault miss |
 
-In your project, bots in CI write `metrics.json`. In this example it was written by hand from the files in `runs/`.
+In your project, bots in CI write `metrics.json` (`bots/README.md`). In this example it was written by hand from the files in `runs/`.
+Since v0.6, a framework test runs the Traceability Bot, the red-before-green check and the metrics assembler on this example. They produce the same required metrics as the hand-written file. The red runs are also saved as JUnit XML (`1-red.xml` and `3-evals-red.xml`), recorded again in v0.6 on the same stubs.
 
 ## What the example taught the framework
 
