@@ -1,0 +1,74 @@
+# AQEF gate on each pull request (Level 2 in docs/core.md).
+# Copy this file to .github/workflows/aqef.yml in your repo. Edit the lines marked EDIT.
+# The script bots/pr-gate.sh does the work, so other CI systems can call it too (bots/README.md).
+#
+# Decisions:
+#   PASS, NO_SPEC  the check passes
+#   FOLLOW_UP      the check passes with a warning; open a task for the gates in the job summary
+#   FAIL, ERROR    the check fails: do not merge
+#   ESCALATE       the job "human-gate" waits until a reviewer of the environment "aqef-human-gate" approves it
+#
+# Set up once (repo Settings):
+#   1. Environments: create "aqef-human-gate". Add the H3 reviewers as required reviewers and turn on
+#      "Prevent self-review". On private repos this needs a paid GitHub plan.
+#   2. Branch protection for main: require the checks "gate" and "human-gate". A skipped
+#      human-gate job counts as passed.
+name: aqef
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      decision: ${{ steps.gate.outputs.decision }}
+    env:
+      AQEF_TESTS: "tests"   # EDIT: your test folders, separated by spaces
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # the bots compare the pull request with its base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bots/requirements.txt
+
+      # EDIT: run the pr stage of .aqef/config.yaml and write JUnit XML to aqef-out/results.xml.
+      # Examples: pytest --junitxml=..., Maven Surefire reports, Playwright reporter "junit".
+      # For an AI feature, also write the eval results to aqef-out/extra/eval.json as {"eval": {...}}.
+      - name: Tests
+        run: |
+          pip install pytest
+          pytest -q --junitxml=aqef-out/results.xml
+
+      - name: AQEF gate
+        id: gate
+        run: |
+          code=0
+          bash bots/pr-gate.sh "origin/${{ github.base_ref }}" aqef-out/results.xml || code=$?
+          decision=$(cat aqef-out/decision)
+          echo "decision=$decision" >> "$GITHUB_OUTPUT"
+          cat aqef-out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          case $decision in
+            FOLLOW_UP) echo "::warning::AQEF FOLLOW_UP: open a task for the gates in the job summary" ;;
+            ESCALATE)  echo "::notice::AQEF ESCALATE: the merge waits for the human gate" ;;
+            FAIL|ERROR) exit "$code" ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aqef-out
+          path: aqef-out/
+
+  human-gate:
+    needs: gate
+    if: needs.gate.outputs.decision == 'ESCALATE'
+    runs-on: ubuntu-latest
+    environment: aqef-human-gate
+    steps:
+      - run: echo "A reviewer of the aqef-human-gate environment approved the human gate (H3)."
