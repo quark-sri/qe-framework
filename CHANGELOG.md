@@ -4,7 +4,19 @@ All notable changes to AQEF. The format follows [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+Theme: a team can reach Level 2 ("Gated") with the kit alone. CI produces every required metric.
+
+### Added
+- **Traceability Bot** (`bots/traceability.py`): criteria coverage, the matrix and untagged tests, from the spec and the test tags (Gherkin, JUnit, pytest, Playwright).
+- **Red-before-green check** (`bots/redgreen.py`): each new test in a PR must fail in a red-run JUnit XML file in `specs/<feature>/runs/`.
+- **Metrics assembler** (`bots/metrics.py`): the gate's metrics file from the bot outputs, the capability tiers and the triage records. Optional metrics come from the team's own tools and cannot override the bots.
+- **PR gate** (`bots/pr-gate.sh`) and a GitHub Actions workflow (`ci/github-actions.yml`). `ESCALATE` waits for a reviewer of a protected environment.
+- Test Guard rule `removed_eval_cases`.
+- Both worked examples: red runs saved as JUnit XML. A framework test checks that the bots produce their hand-written required metrics.
+
 ### Changed
+- Red-before-green evidence now includes the red run as JUnit XML (kit `AGENTS.md`, automation engineer, precheck, implement-tests and eval skills).
+- `nfr_not_applicable` is written in the spec front matter, where the metrics assembler reads it.
 - **Harder `failure-triage` eval set (AQEF-007).** 16 cases instead of 11. Inputs show evidence instead of the answer. New cases cover a pass on rerun after a related change, a T1 flaky test, conflicting signals, a partial match to an open defect, and a model version change.
 - The eval score also checks routing: a case that the agent's rules send to a human must go to a human.
 - The eval hash also covers the case file and the `triage` section of the config. A change to either needs a new eval run.
