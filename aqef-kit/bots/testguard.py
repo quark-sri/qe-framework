@@ -10,6 +10,7 @@ Rules, checked per changed test file:
   removed_assertions  the file has fewer assertions than before
   added_skip          a skip, ignore, disable or focus marker is added
   added_retry         a retry or rerun setting is added
+  removed_eval_cases  an eval data file (.yaml, .yml, .json, .jsonl) has fewer cases (`- id:` items) than before
 
 Language-neutral: the patterns cover pytest, unittest, JUnit, TestNG, Kotlin, NUnit, xUnit,
 MSTest, Jest, Vitest, Mocha, Playwright, Cypress, Go and Gherkin.
@@ -62,6 +63,8 @@ SKIP = re.compile(
     r"|\bt\.Skip(Now|f)?\s*\("
     r"|^\s*@(skip|ignore|wip|disabled)\b"
 )
+EVAL_CASE = re.compile(r"^\s*-\s*id\s*:|^\s*\{?\s*\"id\"\s*:")  # YAML list item or JSON object with an id
+DATA_FILE = (".yaml", ".yml", ".json", ".jsonl")
 RETRY = re.compile(
     r"@pytest\.mark\.flaky\b|@flaky\b|--reruns\b|\breruns\s*="
     r"|\bretries\s*[:=]\s*[1-9]|\.retries\s*\(\s*[1-9]|@RetryingTest\b|@Retry\b|\[Retry\b"
@@ -106,8 +109,10 @@ def analyze(diff_text, deleted_paths, include=None):
     for path, (removed, added) in sorted(parse_diff(diff_text).items()):
         if path in deleted_paths or not is_test_file(path, include):
             continue
-        for rule, pattern, label in (("removed_tests", TEST_DEF, "test definitions"),
-                                     ("removed_assertions", ASSERTION, "assertions")):
+        counted = [("removed_tests", TEST_DEF, "test definitions"), ("removed_assertions", ASSERTION, "assertions")]
+        if path.endswith(DATA_FILE):
+            counted.append(("removed_eval_cases", EVAL_CASE, "eval cases"))
+        for rule, pattern, label in counted:
             before, after = count(pattern, removed), count(pattern, added)
             if after < before:
                 violations.append({"path": path, "rule": rule,

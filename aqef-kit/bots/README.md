@@ -64,6 +64,7 @@ It compares the base and head commits and checks each changed test file (`test_g
 | `removed_assertions` | Fewer assertions than before |
 | `added_skip` | A skip, ignore, disable or focus marker is added |
 | `added_retry` | A retry or rerun setting is added |
+| `removed_eval_cases` | An eval data file (`.yaml`, `.yml`, `.json`, `.jsonl`) has fewer cases than before. A case is a `- id:` item or a JSON object with an `"id"` |
 
 The patterns cover pytest, unittest, JUnit, TestNG, Kotlin, NUnit, xUnit, MSTest, Jest, Vitest, Mocha, Playwright, Cypress, Go and Gherkin. They count lines, so a moved or rewritten test is not a violation, but a test with fewer assertions is.
 
