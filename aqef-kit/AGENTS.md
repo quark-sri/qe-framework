@@ -24,7 +24,7 @@ This repository uses AQEF for quality engineering. Follow these instructions whe
 - **Do not review your own work.** Run review agents in a fresh session.
 - **Do not delete, skip or weaken a test** to get a green build. The Test Guard blocks it in CI.
 - **Tag every test** with `@cap`, `@req` (or `@nfr`) and `@level`. See `taxonomy/tags.md`.
-- **Prove red before green.** Each new test must fail on the broken or missing behaviour first. Record the evidence in `specs/<feature>/runs/`.
+- **Prove red before green.** Each new test must fail on the broken or missing behaviour first. Save the red run as JUnit XML in `specs/<feature>/runs/`, with `red` in the file name (for example `1-red.xml`). CI checks it.
 - **Do not write gate metrics.** Bots write the metrics file. You read it.
 - **Do not approve anything for a human.** This includes waivers, gate decisions, quarantine of a T1 test and changes to `.aqef/`. Write a proposal and ask.
 - **Run tests with the commands in `.aqef/config.yaml`.** Do not invent other commands.

@@ -24,12 +24,12 @@ You turn approved scenarios into automated tests that follow the project's test 
 3. Build data with builders from the data plan. Create new builders if the plan asks for them.
 4. Assert the business outcome from the scenario (state, amount, message, event), not only a status code.
 5. Make each test hermetic: fixed clock, seeded data, no sleeps, no order dependence, own cleanup.
-6. **Prove red-before-green:** run the test against the base commit, or with the planned fault, and record the failure. Then run it on the new code and record the pass. Save both in the run log.
+6. **Prove red-before-green:** run the test against the base commit, or with the planned fault, and record the failure. Save the red run as JUnit XML (`specs/<feature>/runs/<n>-red.xml`): the red-before-green check in CI reads it. Then run it on the new code and record the pass in the run log.
 7. Run the new tests in the dev container with the Execution Bot.
 8. If a test fails on the new code, decide: is the test wrong or is the code wrong? If the code looks wrong, stop and report. Do not change the test to match the code.
 
 ## Output
-Test code, new builders, and a run log `specs/<feature>/runs/implement-<n>.md` with red and green evidence.
+Test code, new builders, and a run log `specs/<feature>/runs/implement-<n>.md` with red and green evidence, and the red-run JUnit XML.
 
 ## Must not
 - Change production code.

@@ -23,9 +23,9 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | --- | --- |
 | Framework doc, principles, gates, triage model | Stable enough to pilot |
 | Agent and skill definitions | Draft: tested on the two worked examples. `failure-triage` has an eval set ([AQEF-007](docs/decisions/AQEF-007-agent-evals.md)) |
-| Quality Gatekeeper (`bots/gatekeeper.py`) | Working sample, tested |
-| Test Guard (`bots/testguard.py`) | Working sample, tested |
-| Results Normalizer, Traceability Bot, Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
+| Quality Gatekeeper, Test Guard, Traceability Bot, red-before-green check, metrics assembler (`bots/`) | Working samples, tested. They run on both worked examples |
+| PR gate (`bots/pr-gate.sh`, `ci/github-actions.yml`) | Working sample: all the gate's required metrics come from bots. Not used on a real team yet |
+| Results Normalizer, Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
 | Thresholds (mutation, seeded faults, confidence bars) | **Provisional.** Not calibrated on pilot data yet |
 | AI-product testing (evals, model and prompt regression, AI safety) | First version (v0.5): eval pass rule in the gatekeeper, eval designer, `aqef-eval` skill. Shown on replayed outputs only; not yet used with a real model ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
 | Coding agents | `AGENTS.md` entry point for any agent; agents and skills in Claude Code format |
@@ -41,9 +41,9 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | [`docs/diagrams/`](docs/diagrams/) | 15 diagrams (SVG and PNG): overview, each phase, roles, pyramid, KB, traceability, trust |
 | [`examples/spec-142/`](examples/spec-142/) | Worked example: one T1 feature through every phase, with real evidence. Runs in CI |
 | [`examples/spec-207/`](examples/spec-207/) | Worked example: one T2 AI feature on the eval path, with replayed model outputs. Runs in CI |
-| [`aqef-kit/`](aqef-kit/) | Starter kit: agents, skills, config, templates, gate checklists, tag taxonomy, KB example, schemas, gatekeeper and Test Guard bots |
+| [`aqef-kit/`](aqef-kit/) | Starter kit: agents, skills, config, templates, gate checklists, tag taxonomy, KB example, schemas, bots and a CI workflow |
 | [`scripts/check_kit.py`](scripts/check_kit.py) | Consistency check for the kit (agent permissions, config schema, KB links, schemas and examples) |
-| [`tests/`](tests/) | Tests for the gatekeeper, the Test Guard and the kit check |
+| [`tests/`](tests/) | Tests for the bots, the PR gate, the worked examples and the kit check |
 | [`ROADMAP.md`](ROADMAP.md) | Known gaps and next steps |
 | [`CHANGELOG.md`](CHANGELOG.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) | Release history; how to propose changes |
 | [`AGENTS.md`](AGENTS.md) | Instructions for coding agents working in this repo |
@@ -68,12 +68,16 @@ touch "$TARGET"/AGENTS.md "$TARGET"/CLAUDE.md
 grep -qxF '# Quality engineering (AQEF)' "$TARGET"/AGENTS.md || { echo; cat AGENTS.md; } >> "$TARGET"/AGENTS.md
 # Claude Code reads CLAUDE.md: make it import AGENTS.md
 grep -qxF '@AGENTS.md' "$TARGET"/CLAUDE.md || printf '\n@AGENTS.md\n' >> "$TARGET"/CLAUDE.md
+
+# 4. CI (GitHub Actions): the gate on every pull request. Edit the lines marked EDIT
+mkdir -p "$TARGET"/.github/workflows
+cp ci/github-actions.yml "$TARGET"/.github/workflows/aqef.yml
 ```
 
 Other coding agents: also copy `agents/` and `skills/` into the root of your project. `AGENTS.md` tells the agent where to find them.
 
 Then edit `.aqef/config.yaml`, fill `qa/test-architecture.md` for your stack, and replace the refund example in `domain/` with your own top 5 capabilities.
-See [`aqef-kit/README.md`](aqef-kit/README.md) for the phase mapping to Spec Kit, Kiro and BMAD.
+See [`aqef-kit/README.md`](aqef-kit/README.md) for the phase mapping to Spec Kit, Kiro and BMAD, and [`aqef-kit/bots/README.md`](aqef-kit/bots/README.md) for the PR gate on other CI systems.
 
 Try the bots:
 

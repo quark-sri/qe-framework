@@ -2,6 +2,8 @@
 id: SPEC-142
 title: Customer refunds
 capability: payments.refund
+nfr_not_applicable:   # approved at H1; the metrics assembler copies it
+  accessibility: No user interface in this change (spec NFR, approved at H1)
 ---
 
 # SPEC-142: Customer refunds
