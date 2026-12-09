@@ -2,7 +2,7 @@
 
 All notable changes to AQEF. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [semantic versioning](https://semver.org/) as described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-09
 
 Theme: a team can reach Level 2 ("Gated") with the kit alone. CI produces every required metric.
 
