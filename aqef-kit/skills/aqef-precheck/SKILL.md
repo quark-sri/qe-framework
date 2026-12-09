@@ -14,7 +14,7 @@ Catch problems in the session, where a fix takes minutes, not in CI. Keep it fas
 3. Check the tags of each new or changed test (`taxonomy/tags.md`):
    - It has `@cap`, `@level`, and `@req` or `@nfr`.
    - The `@cap` exists in `domain/capabilities/`. The `@req` exists in the spec.
-4. Check that each new test has red-before-green evidence in `specs/<feature>/runs/`.
+4. Check that each new test has red-before-green evidence: a red-run JUnit XML file in `specs/<feature>/runs/` (`python bots/redgreen.py --base <base> --red specs/<feature>/runs/*red*.xml`).
 5. Report the result in the session. Do not write a metrics file.
 
 ## Output

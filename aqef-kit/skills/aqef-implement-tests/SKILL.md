@@ -8,9 +8,9 @@ description: AQEF phase 4. Implements automated tests from the approved plan, pr
 ## Steps
 1. Dev coding agents write unit tests with the code (TDD) for `@level:unit` scenarios.
 2. Run `automation-engineer` once per level (component, contract, integration, api, ui). Each instance works only on its level.
-3. Each instance proves red-before-green and records evidence in `specs/<feature>/runs/`.
+3. Each instance proves red-before-green. It saves the red run as JUnit XML in `specs/<feature>/runs/`, with `red` in the file name.
 4. Execution Bot: run all new tests in the dev container.
-5. Traceability Bot: update the matrix.
+5. Traceability Bot: run `python bots/traceability.py --spec specs/<feature>/spec.md --tests <test folders>`. Fix each untagged test and each criterion with no test.
 6. Run `coverage-traceability-analyst`. Output: `gaps.md`.
 7. Loop: send open gaps to the owner agent. Repeat steps 2–6 until no T1 or T2 gap is open, or a human accepts it. Limit: 3 loops, then escalate.
 8. Hardening (per tier):

@@ -4,10 +4,12 @@ AQEF is a framework plus a starter kit. The framework is complete enough to pilo
 
 ## Bots (deterministic)
 
-The Quality Gatekeeper and the Test Guard have sample implementations. The others are contracts in [`aqef-kit/bots/README.md`](aqef-kit/bots/README.md).
+The Quality Gatekeeper, the Test Guard, the Traceability Bot, the red-before-green check and the metrics assembler have sample implementations. The others are contracts in [`aqef-kit/bots/README.md`](aqef-kit/bots/README.md).
 
 - [ ] **Results Normalizer:** convert JUnit XML, Playwright JSON and pytest output to `schemas/test-result.schema.json`.
-- [ ] **Traceability Bot:** parse `@req` tags from specs, feature files and test code; emit the matrix and the untagged list; fail on missing `@cap`, `@req`, `@level`.
+- [x] **Traceability Bot:** parse tags from feature files and test code; emit coverage, the matrix and the untagged list; fail on missing `@cap`, `@req`, `@level` (v0.6). The matrix has no "last result" column yet: that needs the Results Normalizer.
+- [x] **Red-before-green check** from red-run JUnit XML, and a **metrics assembler**, so CI produces every required metric (v0.6).
+- [x] **PR gate** script and GitHub Actions workflow; the human gate is a protected environment (v0.6).
 - [x] **Test Guard:** diff rules for deleted tests, removed tests, removed assertions, new skips and added retries (v0.2). Weakened matchers (for example `toEqual` to `toBeDefined`) are not detected yet.
 - [ ] **Report Builder:** layer, capability, delta and test health views from normalized results.
 - [ ] **Data Guard:** scan fixtures for real emails, card numbers and national IDs.
@@ -36,7 +38,7 @@ For teams whose product calls a model. The first version covers what catches bug
 - [x] Kit: `eval-designer` agent, `aqef-eval` skill, `eval` level and result fields, `@nfr:ai-safety` (v0.5).
 - [x] Eval set for the `failure-triage` agent, gated on agent file changes (v0.5, AQEF-007).
 - [ ] Use the eval path on a real AI feature with a real model. The SPEC-207 example uses replayed outputs.
-- [ ] Test Guard: detect a removed eval case inside a data file. Today it detects only a deleted file.
+- [x] Test Guard: detect a removed eval case inside a data file (v0.6).
 - [ ] Eval sets for the other agents, when the `failure-triage` set has proved useful.
 
 Later: production drift monitoring, red-team agent, bias and fairness suites, RAG split metrics.

@@ -106,6 +106,25 @@ def test_added_retry(added):
     assert "added_retry" in rules(analyze(diff("tests/test_refund.py", added=[added]), set()))
 
 
+@pytest.mark.parametrize("path, removed", [
+    ("evals/cases.yaml", ["  - id: E7", "    input: Where is my parcel?"]),
+    ("evals/triage/cases.json", ['  {"id": "E7", "input": "x"},']),
+    ("evals/cases.jsonl", ['{"id": "E7", "input": "x"}']),
+])
+def test_removed_eval_case(path, removed):
+    assert rules(analyze(diff(path, removed=removed), set(), ["evals/*"])) == ["removed_eval_cases"]
+
+
+def test_edited_or_added_eval_case_is_not_a_violation():
+    edited = diff("evals/cases.yaml", removed=["  - id: E7", "    input: old"], added=["  - id: E7", "    input: new"])
+    added = diff("evals/cases.yaml", added=["  - id: E8"])
+    assert analyze(edited, set(), ["evals/*"]) == analyze(added, set(), ["evals/*"]) == []
+
+
+def test_id_lines_in_code_files_are_not_eval_cases():
+    assert analyze(diff("tests/test_a.py", removed=["    - id: 1"]), set()) == []
+
+
 def test_removing_a_skip_is_fine():
     assert analyze(diff("tests/test_refund.py", removed=["@pytest.mark.skip"]), set()) == []
 

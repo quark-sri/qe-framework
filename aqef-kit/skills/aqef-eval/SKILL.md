@@ -21,9 +21,9 @@ Replayed model outputs test the code and the graders, not the model. A prompt or
    - A case that passes on some runs and fails on others does not fail the test. It is a variance case (`model_variance`).
    - The run writes a summary: cases, runs, pass rate (passed case runs ÷ all case runs) and variance cases.
    - Add a unit test that checks the prompt the model gets. Replayed or stubbed outputs ignore the prompt, so the eval cases cannot catch a wrong prompt.
-4. Prove red before green. Run the cases against a stub or a broken prompt that gives wrong answers. Record the evidence in `specs/<feature>/runs/`.
+4. Prove red before green. Run the cases against a stub or a broken prompt that gives wrong answers. Save the red run as JUnit XML in `specs/<feature>/runs/`, with `red` in the file name.
 5. If there are `judge` cases, a human labels a sample of the judged runs (at least 10%, and at least 5). Record the agreement with the judge in `specs/<feature>/runs/`. If the agreement is below 90%, fix the rubric before you trust the judge.
-6. Run `commands.eval`. The bot copies the summary into the metrics file as `eval` and sets `ai_feature: true`. The gatekeeper decides (`bots/README.md`).
+6. Run `commands.eval`. In CI, write the summary to `aqef-out/extra/eval.json` as `{"eval": {...}}`. The metrics assembler adds it to the metrics file and sets `ai_feature: true` from the capability file. The gatekeeper decides (`bots/README.md`).
 
 ## Must not
 - Rerun a case to turn a failed run into a pass. Every run counts.
