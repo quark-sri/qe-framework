@@ -110,3 +110,31 @@ def test_bots_produce_the_hand_written_required_metrics(example, spec, test_dirs
     hand_written = {k: v for k, v in metrics.items() if k in OWNED}
     assert {k: v for k, v in built.items() if k in hand_written} == hand_written
     assert set(built) - set(hand_written) == {"test_guard_waived"}
+
+
+# --- v0.7: the Results Normalizer on both examples ----------------------------------
+
+from normalize import main as normalize_main  # noqa: E402
+
+
+@pytest.mark.parametrize("example, test_dirs, capabilities, args, expected", [
+    (EXAMPLE, ["tests"], KIT / "domain" / "capabilities", [], {"passed": 20}),
+    (EXAMPLE_AI, ["tests", "evals"], EXAMPLE_AI / "domain" / "capabilities", [], {"passed": 31}),
+    (EXAMPLE_AI, ["tests", "evals"], EXAMPLE_AI / "domain" / "capabilities",
+     ["-m", "level_eval", "--eval-model", "broken"], {"failed": 14}),
+])
+def test_normalizer_writes_a_valid_record_for_every_test_case(example, test_dirs, capabilities, args, expected,
+                                                               tmp_path, monkeypatch):
+    junit, out = tmp_path / "results.xml", tmp_path / "results.jsonl"
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={junit}", *args],
+                   cwd=example, capture_output=True, text=True)
+    monkeypatch.chdir(example)
+    code = normalize_main(["--results", str(junit), "--tests", *test_dirs, "--capabilities", str(capabilities),
+                           "--config", str(KIT / ".aqef" / "config.yaml"), "--run-id", "r1", "--out", str(out)])
+    assert code == 0
+    records = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    statuses = {}
+    for r in records:
+        statuses[r["status"]] = statuses.get(r["status"], 0) + 1
+    assert statuses == expected
+    assert all(r["requirements"] or r.get("nfr") for r in records)

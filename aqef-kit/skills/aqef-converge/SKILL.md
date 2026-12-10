@@ -9,7 +9,7 @@ description: AQEF phase 5. Runs the affected regression in the dev container, tr
 1. Execution Bot selects the regression set:
    - T1 feature: full regression.
    - T2 and T3: test impact analysis (changed files and touched capabilities) plus smoke.
-2. Run the set in the dev container. Results Normalizer writes normalized results.
+2. Run the set in the dev container with JUnit XML output. The Results Normalizer (`bots/normalize.py`) writes the normalized results.
 3. For each failure, run `failure-triage` (use skill `aqef-triage`). A `product_defect_new` blocks the merge.
 4. Convergence check:
    - Each acceptance criterion → implemented code task done → tests exist → tests green.

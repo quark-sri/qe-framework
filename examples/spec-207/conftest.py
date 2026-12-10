@@ -54,3 +54,16 @@ def pytest_terminal_summary(terminalreporter, config):
     path = config.getoption("--eval-summary")
     if path:
         Path(path).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+
+def pytest_collection_modifyitems(items):
+    """Write each test's AQEF tags into the JUnit XML as properties named "tag".
+
+    The Results Normalizer reads them, so tags set at run time (the eval cases) reach triage.
+    """
+    for item in items:
+        for mark in item.iter_markers():
+            if mark.name in ("cap", "req", "nfr", "defect", "owner", "quarantine"):
+                item.user_properties += [("tag", f"{mark.name}:{value}") for value in mark.args]
+            elif mark.name.startswith(("level_", "risk_", "suite_")):
+                item.user_properties.append(("tag", mark.name.replace("_", ":", 1)))

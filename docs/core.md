@@ -54,3 +54,4 @@ Each level adds proof. Move up one level when you meet the exit criteria of your
 - [ ] The person or agent that wrote a test did not approve it.
 
 If you have no formal specs, an existing codebase or a very small team, read [Adopting AQEF](adopting.md).
+To check your setup, run `python bots/doctor.py`. To try AQEF on real work, read [Running an AQEF pilot](pilot.md).

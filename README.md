@@ -23,9 +23,9 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | --- | --- |
 | Framework doc, principles, gates, triage model | Stable enough to pilot |
 | Agent and skill definitions | Draft: tested on the two worked examples. `failure-triage` has an eval set ([AQEF-007](docs/decisions/AQEF-007-agent-evals.md)) |
-| Quality Gatekeeper, Test Guard, Traceability Bot, red-before-green check, metrics assembler (`bots/`) | Working samples, tested. They run on both worked examples |
+| Quality Gatekeeper, Test Guard, Traceability Bot, red-before-green check, metrics assembler, Results Normalizer, doctor (`bots/`) | Working samples, tested. They run on both worked examples |
 | PR gate (`bots/pr-gate.sh`, `ci/github-actions.yml`) | Working sample: all the gate's required metrics come from bots. Not used on a real team yet |
-| Results Normalizer, Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
+| Report Builder, Data Guard | Contracts only (see [`ROADMAP.md`](ROADMAP.md)) |
 | Thresholds (mutation, seeded faults, confidence bars) | **Provisional.** Not calibrated on pilot data yet |
 | AI-product testing (evals, model and prompt regression, AI safety) | First version (v0.5): eval pass rule in the gatekeeper, eval designer, `aqef-eval` skill. Shown on replayed outputs only; not yet used with a real model ([AQEF-003](docs/decisions/AQEF-003-ai-product-track.md)) |
 | Coding agents | `AGENTS.md` entry point for any agent; agents and skills in Claude Code format |
@@ -36,6 +36,7 @@ AQEF is tool-agnostic. It plugs into any spec-driven AI SDLC (GitHub Spec Kit, A
 | --- | --- |
 | [`docs/core.md`](docs/core.md) | **Start here.** AQEF Core: the minimum, maturity levels, week 1 |
 | [`docs/adopting.md`](docs/adopting.md) | Adopting AQEF: small teams, existing codebases, no formal specs |
+| [`docs/pilot.md`](docs/pilot.md) | Running a 2-sprint pilot: charter, what to record, how to tune the thresholds |
 | [`docs/AQEF.md`](docs/AQEF.md) | The framework: principles, phases, agents, trust model, triage, reporting, adoption |
 | [`docs/decisions/`](docs/decisions/) | Framework decisions (`AQEF-nnn`): one home per rule; other files cite the ID |
 | [`docs/diagrams/`](docs/diagrams/) | 15 diagrams (SVG and PNG): overview, each phase, roles, pyramid, KB, traceability, trust |
@@ -77,6 +78,7 @@ cp ci/github-actions.yml "$TARGET"/.github/workflows/aqef.yml
 Other coding agents: also copy `agents/` and `skills/` into the root of your project. `AGENTS.md` tells the agent where to find them.
 
 Then edit `.aqef/config.yaml`, fill `qa/test-architecture.md` for your stack, and replace the refund example in `domain/` with your own top 5 capabilities.
+Run `python bots/doctor.py --tests <test folders>` in your repo: it lists what is still missing, with a fix for each item.
 See [`aqef-kit/README.md`](aqef-kit/README.md) for the phase mapping to Spec Kit, Kiro and BMAD, and [`aqef-kit/bots/README.md`](aqef-kit/bots/README.md) for the PR gate on other CI systems.
 
 Try the bots:

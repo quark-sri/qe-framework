@@ -5,7 +5,7 @@ Bots do exact work. They do not use an LLM. Use your CI system, scripts or exist
 | Bot | Input | Output | Typical tools |
 | --- | --- | --- | --- |
 | Execution Bot | Tags or test list, environment | Raw results, artifacts | CI jobs, dev container, `commands` in config |
-| Results Normalizer | Raw results (JUnit XML, Allure, Playwright JSON, pytest, k6, ZAP, axe) | `results/<run-id>.jsonl` per `schemas/test-result.schema.json` | Small parser script |
+| Results Normalizer | JUnit XML, test files with tags | One record per test case per `schemas/test-result.schema.json` (JSON lines) | `normalize.py` (sample here). Allure, k6, ZAP, axe: convert to JUnit XML first |
 | Traceability Bot | Spec, test files with tags | `criteria_coverage`, matrix (criterion → tests), untagged tests | `traceability.py` (sample here) |
 | Red-before-green check | Diff between base and head, red-run JUnit XML | `red_before_green_all`, new tests not proved | `redgreen.py` (sample here) |
 | Metrics assembler | Bot outputs, capability files, triage records, optional metrics | The metrics file for the gatekeeper | `metrics.py` (sample here) |
@@ -13,6 +13,7 @@ Bots do exact work. They do not use an LLM. Use your CI system, scripts or exist
 | Flake Bot | Test list, rerun count | Flake rate, quarantine list updates | CI rerun job |
 | Test Guard | Diff between base and head | Violations: deleted test files, removed tests, removed assertions, new skips, added retries, removed eval cases | `testguard.py` (sample here); `qestack guard` |
 | Quality Gatekeeper | Metrics JSON, `.aqef/config.yaml` | PASS / FOLLOW_UP / FAIL / ESCALATE with reasons | `gatekeeper.py` (sample here) |
+| Doctor | Your repo | What is missing for Level 1 and Level 2 setup, with a fix for each item | `doctor.py` (sample here) |
 | Report Builder | Normalized results, previous run | Dashboard data: layer, capability, delta, health | Script + Allure / Grafana / ReportPortal / BI |
 
 ## On every pull request (Level 2)
@@ -26,7 +27,7 @@ Bots do exact work. They do not use an LLM. Use your CI system, scripts or exist
 bash bots/pr-gate.sh origin/main results.xml
 ```
 
-`results.xml` is the JUnit XML of the test run of the pull request. The script writes `aqef-out/decision` and `aqef-out/summary.md`, and exits with the gatekeeper's exit codes. A pull request that changes no spec gets `NO_SPEC`: only the Test Guard runs.
+`results.xml` is the JUnit XML of the test run of the pull request. The script writes `aqef-out/decision`, `aqef-out/summary.md` and the normalized results `aqef-out/results.jsonl` (for triage), and exits with the gatekeeper's exit codes. A pull request that changes no spec gets `NO_SPEC`: only the Test Guard runs.
 
 - **GitHub Actions:** copy `ci/github-actions.yml` to `.github/workflows/aqef.yml`. `ESCALATE` waits for a reviewer of a protected environment, so the human gate uses a GitHub feature, not a bot. The file says how to set it up.
 - **GitLab CI and others:** run the same script in a merge request job. In GitLab, set `allow_failure: {exit_codes: [2]}` on that job, and add a `when: manual` job in a protected environment as the human gate.
@@ -142,6 +143,35 @@ python bots/metrics.py --trace trace.json --redgreen redgreen.json --testguard t
 
 An `--extra` file cannot set a metric that a bot owns.
 
+## Results Normalizer (`normalize.py`)
+
+```
+python bots/normalize.py --results results.xml --tests tests --out results.jsonl
+```
+
+- Each JUnit test case is matched to its test in the source, as in the red-before-green check, and gets that test's tags. Risk comes from `@risk`, or else from the capability tier.
+- `error_signature` is the failure type and the first line of the message, with numbers removed. The same fault in different runs gets the same signature, so triage can group failures.
+- It fails (exit 1) when a failed test case cannot be normalized, because triage would not see that failure.
+- Tags in the JUnit XML count too: properties named `tag`, with a value such as `req:SPEC-1-AC2`. Use them for tags that are set at run time, which the source does not show. For pytest, add this hook to `conftest.py`:
+
+```python
+def pytest_collection_modifyitems(items):
+    for item in items:
+        for mark in item.iter_markers():
+            if mark.name in ("cap", "req", "nfr", "defect", "owner", "quarantine"):
+                item.user_properties += [("tag", f"{mark.name}:{value}") for value in mark.args]
+            elif mark.name.startswith(("level_", "risk_", "suite_")):
+                item.user_properties.append(("tag", mark.name.replace("_", ":", 1)))
+```
+
+## Doctor (`doctor.py`)
+
+```
+python bots/doctor.py --tests tests
+```
+
+Run it in the root of your repo after you copy the kit. It lists what is missing for the Level 1 and Level 2 setup (`docs/core.md`), with one fix for each item. It only reads files and blocks nothing. Code host settings are not in the repo, so it lists them as checks to do by hand.
+
 ## Eval trigger
 
 For AI features (AQEF-003), a PR that changes a prompt, the model version, the retrieval index or the eval cases runs the eval suite. Use the path filter of your CI system with the paths in `eval.triggers` in `.aqef/config.yaml`. No bot is needed.
@@ -176,4 +206,4 @@ A test is flaky when it both passes and fails on the same commit. Count the test
 
 ## The other bots
 
-The other bots are contracts: build them with your CI and tools. The Results Normalizer and the Report Builder feed triage and reports. The gate does not need them.
+The other bots are contracts: build them with your CI and tools. The Report Builder feeds reports. The gate does not need it.
