@@ -68,6 +68,7 @@ def test_t1_change_without_tool_results_lists_them_for_h3(repo):
     assert (code, decision) == (2, "ESCALATE"), out
     assert "mutation score: no value" in out
     assert "4 of 4 criteria have a test" in out
+    assert (repo / "aqef-out" / "results.jsonl").exists()
 
 
 def test_missing_red_run_fails(repo):

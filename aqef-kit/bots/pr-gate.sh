@@ -15,7 +15,8 @@
 #   AQEF_OUT           output folder [aqef-out]
 #   AQEF_CONFIG [.aqef/config.yaml]  AQEF_SPECS [specs]  AQEF_CAPABILITIES [domain/capabilities]  PYTHON [python3]
 #
-# Writes $AQEF_OUT/decision and $AQEF_OUT/summary.md. When the pull request changes several specs,
+# Writes $AQEF_OUT/decision, $AQEF_OUT/summary.md and $AQEF_OUT/results.jsonl (normalized results
+# for triage; they do not change the decision). When the pull request changes several specs,
 # the worst decision wins. A pull request that changes no spec gets NO_SPEC: only the Test Guard runs.
 # Exit codes: 0 PASS, FOLLOW_UP or NO_SPEC; 1 FAIL; 2 ESCALATE; 3 ERROR.
 set -uo pipefail
@@ -45,6 +46,11 @@ run "$py" "$bots/testguard.py" --base "$base" --config "$config"
 code=$?
 [ "$code" -le 1 ] || worst ERROR
 "$py" "$bots/testguard.py" --base "$base" --config "$config" --json > "$out/testguard.json"
+
+if [ $# -gt 0 ]; then
+  run "$py" "$bots/normalize.py" --results "$@" --tests "${tests[@]}" --capabilities "$caps" \
+    --config "$config" --out "$out/results.jsonl"
+fi
 
 features=$(git diff --name-only "$base...HEAD" -- "$specs/" | sed -nE "s#^$specs/([^/]+)/.*#\1#p" | sort -u)
 if [ -z "$features" ]; then

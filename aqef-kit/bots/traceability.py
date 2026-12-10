@@ -28,9 +28,9 @@ from pathlib import Path
 from testguard import DEFAULT_INCLUDE, TEST_DEF, is_test_file
 
 CRITERION = re.compile(r"^\s*[-*]\s+\*\*([A-Z][\w.-]*-AC\d+):?\*\*", re.M)
-TAG = re.compile(r"[@\"'](cap|req|nfr|level|risk):([\w.\-]+)")
-PY_MARK_ARGS = re.compile(r"\bmark\.(cap|req|nfr)\(([^)]*)\)")
-PY_MARK_NAME = re.compile(r"\bmark\.(level|risk)_(\w+)")
+TAG = re.compile(r"[@\"'](cap|req|nfr|level|risk|suite|defect|owner|quarantine):([\w.\-]+)")
+PY_MARK_ARGS = re.compile(r"\bmark\.(cap|req|nfr|defect|owner|quarantine)\(([^)]*)\)")
+PY_MARK_NAME = re.compile(r"\bmark\.(level|risk|suite)_(\w+)")
 LITERAL_ARGS = re.compile(r"""^\s*(["'][^"']*["']\s*,?\s*)+$""")
 QUOTED = re.compile(r"""["']([^"']*)["']""")
 GHERKIN = re.compile(r"^\s*(Feature|Rule|Scenario( Outline)?|Example):")
