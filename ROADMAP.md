@@ -6,8 +6,8 @@ AQEF is a framework plus a starter kit. The framework is complete enough to pilo
 
 The Quality Gatekeeper, the Test Guard, the Traceability Bot, the red-before-green check and the metrics assembler have sample implementations. The others are contracts in [`aqef-kit/bots/README.md`](aqef-kit/bots/README.md).
 
-- [ ] **Results Normalizer:** convert JUnit XML, Playwright JSON and pytest output to `schemas/test-result.schema.json`.
-- [x] **Traceability Bot:** parse tags from feature files and test code; emit coverage, the matrix and the untagged list; fail on missing `@cap`, `@req`, `@level` (v0.6). The matrix has no "last result" column yet: that needs the Results Normalizer.
+- [x] **Results Normalizer:** JUnit XML to `schemas/test-result.schema.json`, with the tests' tags (v0.7). Other formats: convert to JUnit XML first.
+- [x] **Traceability Bot:** parse tags from feature files and test code; emit coverage, the matrix and the untagged list; fail on missing `@cap`, `@req`, `@level` (v0.6). The matrix has no "last result" column yet. Tags set at run time do not count for coverage yet; the normalizer already reads them from the JUnit XML.
 - [x] **Red-before-green check** from red-run JUnit XML, and a **metrics assembler**, so CI produces every required metric (v0.6).
 - [x] **PR gate** script and GitHub Actions workflow; the human gate is a protected environment (v0.6).
 - [x] **Test Guard:** diff rules for deleted tests, removed tests, removed assertions, new skips and added retries (v0.2). Weakened matchers (for example `toEqual` to `toBeDefined`) are not detected yet.
@@ -25,6 +25,8 @@ The Quality Gatekeeper, the Test Guard, the Traceability Bot, the red-before-gre
 - [x] **Waiver approval by code owners (v0.3).** CODEOWNERS owns `.aqef/` and `docs/decisions/`. With the code host's "Require review from Code Owners" setting, an agent can propose a waiver but only an owner can approve it. No extra bot code.
 - [ ] Packaging as a Claude Code plugin, like qestack.
 - [ ] Release workflow that builds `aqef-kit.zip` from the folder.
+- [x] Doctor: what an adopter repo still needs for Level 1 and Level 2 setup (v0.7).
+- [ ] Gate FOLLOW_UP opens a task automatically. Today it gives a warning and lists the gates in the job summary.
 
 ## AI-product track (AQEF-003, milestone v0.5)
 
@@ -45,5 +47,6 @@ Later: production drift monitoring, red-team agent, bias and fairness suites, RA
 
 ## Framework
 
+- [x] Pilot guide and charter template: what to record from day 1, so a pilot can calibrate the thresholds (v0.7).
 - [ ] Calibrate the starting thresholds (mutation, seeded faults, confidence bars) on a pilot and publish the data.
 - [ ] Define how the agent performance metrics (audit agreement, override rate) are collected and stored.

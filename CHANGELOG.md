@@ -2,6 +2,21 @@
 
 All notable changes to AQEF. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [semantic versioning](https://semver.org/) as described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## [Unreleased]
+
+Theme: ready for a pilot.
+
+### Added
+- **Results Normalizer** (`bots/normalize.py`): JUnit XML to result records with the tests' tags, and an error signature to group failures. The PR gate keeps the records for triage. Tags set at run time travel in the JUnit XML as properties; SPEC-207 shows the pytest hook.
+- **Doctor** (`bots/doctor.py`): what an adopter repo still needs for the Level 1 and Level 2 setup, with one fix for each item.
+- **Pilot guide** (`docs/pilot.md`) and **pilot charter** template: scope, people, exit criteria, and a gate decision log that records whether each decision was right.
+
+### Changed
+- The tag finder also reads the optional `suite`, `defect`, `owner` and `quarantine` tags.
+
+### Fixed
+- SPEC-207: the 14 eval cases set their `@req` tags at run time, so their results had no criterion. A failed eval case would not have reached triage. The example now writes its tags into the JUnit XML.
+
 ## [0.6.0] - 2026-12-09
 
 Theme: a team can reach Level 2 ("Gated") with the kit alone. CI produces every required metric.
